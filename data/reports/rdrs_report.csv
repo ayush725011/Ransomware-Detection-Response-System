@@ -1,0 +1,11 @@
+﻿Record Type,ID,Description,File Path,Threat Score,Status,Timestamp
+EVENT,1,CREATED,A:\rdrs\data\sandbox\db_test.txt,,,2026-12-26 07:52:03.440901
+EVENT,2,MODIFIED,A:\rdrs\data\sandbox\db_test.txt,,,2026-12-26 07:52:03.451263
+EVENT,3,MODIFIED,A:\rdrs\data\sandbox\db_test.txt,,,2026-12-26 07:52:09.190455
+EVENT,4,MODIFIED,A:\rdrs\data\sandbox\detection_test.txt,,,2026-12-26 08:04:04.286789
+EVENT,5,MODIFIED,A:\rdrs\data\sandbox\detection_test.txt,,,2026-12-26 08:04:04.300972
+EVENT,6,MODIFIED,A:\rdrs\data\sandbox\detection_test.txt,,,2026-12-26 08:04:08.993285
+EVENT,7,CREATED,A:\rdrs\data\sandbox\quarantine_test.txt,,,2026-12-26 08:10:01.773686
+EVENT,8,MODIFIED,A:\rdrs\data\sandbox\quarantine_test.txt,,,2026-12-26 08:10:01.786779
+ALERT,1,Suspicious activity detected! Threat level: CRITICAL,,95,,2026-12-26 08:06:48.135885
+INCIDENT,1,Critical suspicious activity detected. Score: 95,,,OPEN,2026-12-26 08:06:48.142072

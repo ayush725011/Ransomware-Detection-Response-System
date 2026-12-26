@@ -1,0 +1,227 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RDRS Security Dashboard</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 25px;
+            font-family: Arial, sans-serif;
+            background: #111827;
+            color: white;
+        }
+
+        h1 {
+            color: #38bdf8;
+        }
+
+        .subtitle {
+            color: #9ca3af;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 18px;
+            margin-top: 25px;
+        }
+
+        .card {
+            background: #1f2937;
+            padding: 22px;
+            border-radius: 12px;
+            border: 1px solid #374151;
+        }
+
+        .card h3 {
+            color: #9ca3af;
+            margin-top: 0;
+        }
+
+        .number {
+            font-size: 30px;
+            font-weight: bold;
+            color: #38bdf8;
+        }
+
+        .section {
+            background: #1f2937;
+            padding: 20px;
+            margin-top: 25px;
+            border-radius: 12px;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 12px;
+            border-bottom: 1px solid #374151;
+            text-align: left;
+        }
+
+        th {
+            color: #38bdf8;
+        }
+
+        .normal {
+            color: #4ade80;
+        }
+
+        .warning {
+            color: #facc15;
+        }
+
+        .critical {
+            color: #f87171;
+        }
+
+        button {
+            background: #0284c7;
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>RDRS Security Dashboard</h1>
+    <p class="subtitle">Ransomware Detection & Response System</p>
+
+    <button onclick="loadDashboard()">Refresh Dashboard</button>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>Threat Score</h3>
+            <div class="number" id="score">--</div>
+        </div>
+
+        <div class="card">
+            <h3>Threat Level</h3>
+            <div class="number" id="level">--</div>
+        </div>
+
+        <div class="card">
+            <h3>Total Events</h3>
+            <div class="number" id="events">--</div>
+        </div>
+
+        <div class="card">
+            <h3>Total Alerts</h3>
+            <div class="number" id="alerts">--</div>
+        </div>
+
+        <div class="card">
+            <h3>Total Incidents</h3>
+            <div class="number" id="incidents">--</div>
+        </div>
+
+    </div>
+
+    <div class="section">
+        <h2>Recent File Activity</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Event</th>
+                    <th>File Path</th>
+                </tr>
+            </thead>
+
+            <tbody id="eventTable">
+                <tr><td colspan="3">Loading...</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <script>
+        async function loadDashboard() {
+            try {
+                const [eventsRes, alertsRes, incidentsRes] =
+                    await Promise.all([
+                        fetch("/events"),
+                        fetch("/alerts"),
+                        fetch("/incidents")
+                    ]);
+
+                if (!eventsRes.ok || !alertsRes.ok || !incidentsRes.ok) {
+                    throw new Error("API request failed");
+                }
+
+                const events = await eventsRes.json();
+                const alerts = await alertsRes.json();
+                const incidents = await incidentsRes.json();
+
+                document.getElementById("events").textContent =
+                    events.length;
+
+                document.getElementById("alerts").textContent =
+                    alerts.length;
+
+                document.getElementById("incidents").textContent =
+                    incidents.length;
+
+                const latestAlert = alerts.length > 0 ? alerts[0] : null;
+                const score = latestAlert
+                    ? latestAlert.threat_score
+                    : 0;
+
+                const level = score >= 70
+                    ? "CRITICAL"
+                    : score >= 40
+                    ? "WARNING"
+                    : "NORMAL";
+
+                document.getElementById("score").textContent = score;
+
+                const levelElement = document.getElementById("level");
+                levelElement.textContent = level;
+                levelElement.className = "number " + level.toLowerCase();
+
+                const table = document.getElementById("eventTable");
+                table.replaceChildren();
+
+                events.slice(0, 10).forEach(event => {
+                    const row = document.createElement("tr");
+
+                    [event.id, event.event_type, event.file_path]
+                        .forEach(value => {
+                            const cell = document.createElement("td");
+                            cell.textContent = value;
+                            row.appendChild(cell);
+                        });
+
+                    table.appendChild(row);
+                });
+
+                if (events.length === 0) {
+                    table.innerHTML =
+                        '<tr><td colspan="3">No events found</td></tr>';
+                }
+
+            } catch (error) {
+                console.error(error);
+                alert("Unable to load dashboard data. Check the API server.");
+            }
+        }
+
+        loadDashboard();
+    </script>
+
+</body>
+</html>
+

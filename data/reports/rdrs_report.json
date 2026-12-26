@@ -1,0 +1,72 @@
+{
+    "project": "RDRS",
+    "total_events": 8,
+    "total_alerts": 1,
+    "total_incidents": 1,
+    "events": [
+        {
+            "id": 1,
+            "event_type": "CREATED",
+            "file_path": "A:\\rdrs\\data\\sandbox\\db_test.txt",
+            "timestamp": "2026-12-26 07:52:03.440901"
+        },
+        {
+            "id": 2,
+            "event_type": "MODIFIED",
+            "file_path": "A:\\rdrs\\data\\sandbox\\db_test.txt",
+            "timestamp": "2026-12-26 07:52:03.451263"
+        },
+        {
+            "id": 3,
+            "event_type": "MODIFIED",
+            "file_path": "A:\\rdrs\\data\\sandbox\\db_test.txt",
+            "timestamp": "2026-12-26 07:52:09.190455"
+        },
+        {
+            "id": 4,
+            "event_type": "MODIFIED",
+            "file_path": "A:\\rdrs\\data\\sandbox\\detection_test.txt",
+            "timestamp": "2026-12-26 08:04:04.286789"
+        },
+        {
+            "id": 5,
+            "event_type": "MODIFIED",
+            "file_path": "A:\\rdrs\\data\\sandbox\\detection_test.txt",
+            "timestamp": "2026-12-26 08:04:04.300972"
+        },
+        {
+            "id": 6,
+            "event_type": "MODIFIED",
+            "file_path": "A:\\rdrs\\data\\sandbox\\detection_test.txt",
+            "timestamp": "2026-12-26 08:04:08.993285"
+        },
+        {
+            "id": 7,
+            "event_type": "CREATED",
+            "file_path": "A:\\rdrs\\data\\sandbox\\quarantine_test.txt",
+            "timestamp": "2026-12-26 08:10:01.773686"
+        },
+        {
+            "id": 8,
+            "event_type": "MODIFIED",
+            "file_path": "A:\\rdrs\\data\\sandbox\\quarantine_test.txt",
+            "timestamp": "2026-12-26 08:10:01.786779"
+        }
+    ],
+    "alerts": [
+        {
+            "id": 1,
+            "message": "Suspicious activity detected! Threat level: CRITICAL",
+            "threat_score": 95,
+            "timestamp": "2026-12-26 08:06:48.135885"
+        }
+    ],
+    "incidents": [
+        {
+            "id": 1,
+            "description": "Critical suspicious activity detected. Score: 95",
+            "status": "OPEN",
+            "timestamp": "2026-12-26 08:06:48.142072"
+        }
+    ]
+}

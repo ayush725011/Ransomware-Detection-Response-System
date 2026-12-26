@@ -1,0 +1,16 @@
+
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+
+data/rdrs.db
+data/quarantine/*
+!data/quarantine/.gitkeep
+data/sandbox/*
+!data/sandbox/.gitkeep
+
+logs/*
+!logs/.gitkeep

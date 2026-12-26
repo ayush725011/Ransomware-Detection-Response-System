@@ -1,0 +1,28 @@
+monitor:
+  folders:
+    - "data/sandbox"
+  interval: 60
+
+detection:
+  entropy_threshold: 7.0
+  modified_files_threshold: 20
+  rename_threshold: 10
+  sliding_window_seconds: 60
+
+threat_scoring:
+  rapid_encryption: 40
+  mass_rename: 30
+  high_entropy: 25
+  cpu_spike: 15
+  unknown_program: 10
+
+response:
+  simulation_mode: true
+  quarantine_folder: "data/quarantine"
+
+database:
+  path: "data/rdrs.db"
+
+logging:
+  level: "INFO"
+  folder: "logs"
